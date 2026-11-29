@@ -124,6 +124,76 @@ h1 {
 }
 
 // ===================================
+// Shared Filter Bar & Flag Buttons
+// ===================================
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: darkgray;
+  align-items: flex-start;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    padding: 6px 10px;
+    border: 1px solid lightgray;
+    border-top: 1px solid lightgray;
+    background: transparent;
+    color: #555;
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+      box-shadow 0.125s ease,
+      border-color 0.125s ease;
+    position: relative;
+
+    &:hover {
+      border-color: black;
+      box-shadow: inset 0 3px 0 0 black;
+    }
+
+    &.active {
+      background: black;
+      color: white;
+      border-color: black;
+      box-shadow: inset 0 3px 0 0 black;
+
+      &:hover {
+        background: #333;
+        color: white;
+        border-color: #333;
+        box-shadow: inset 0 3px 0 0 white;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-buttons {
+    gap: 4px;
+
+    button {
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+  }
+}
+
+// ===================================
 // Project List Cards
 // ===================================
 .project {
@@ -585,7 +655,6 @@ h1 {
   max-width: none;
   height: auto;
   max-height: none;
-  // border-radius: 8px;
   background-color: #000;
 }
 
@@ -685,7 +754,6 @@ h1 {
 
     .play-eyebrow {
       font-size: 16px;
-      // color: #ccc;
     }
 
     &:hover {
@@ -809,7 +877,6 @@ h1 {
   }
 
   .tech-group {
-    // display: flex;
     display: grid;
     align-items: center;
     flex-wrap: wrap;
@@ -934,6 +1001,208 @@ h1 {
   .project-section.tech-tags .tech-group ul {
     flex: 0 1 auto;
     width: 100%;
+  }
+}
+
+// ===================================
+// Skill Matrix & Popup (Monochrome)
+// ===================================
+.skills-list-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.list-category-card {
+  border: 1px solid #ccc;
+  background-color: white;
+  padding: 16px 18px;
+
+  h3 {
+    font-family: $font-black;
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.25;
+    color: black;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.skill-list-row {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  background-color: #f0f0f0;
+  color: black;
+  font-family: $font-sans;
+  font-size: 16px;
+  font-weight: 700;
+  transition:
+    box-shadow 0.125s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    border-color: black;
+    box-shadow: inset 0 3px 0 0 black;
+    background-color: white;
+  }
+}
+
+.skill-count-badge {
+  font-family: $font-black;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 2px 8px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: black;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1050;
+  background: rgba(0, 0, 0, 0.7);
+
+  &.active {
+    display: flex;
+  }
+}
+
+.popup-content {
+  width: 100%;
+  max-width: 480px;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 20px 24px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: black;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ccc;
+
+  .close-btn {
+    position: static;
+    padding: 4px 10px;
+  }
+}
+
+.popup-title {
+  font-family: $font-black;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0;
+  color: black;
+}
+
+.popup-section {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-family: $font-black;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ccc;
+    color: black;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  // margin-bottom: 8px;
+  // border: 1px solid #ccc;
+  background-color: white;
+  font-size: 15px;
+}
+
+.project-item-title,
+.project-item-link {
+  font-family: $font-sans;
+  font-weight: 700;
+  font-size: 15px;
+  color: black;
+}
+
+.project-item-link {
+  text-decoration: underline;
+
+  &:hover {
+    color: darkblue;
+  }
+}
+
+.project-item-tag {
+  font-family: $font-sans;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 2px 8px;
+  border: 1px solid #ccc;
+  background-color: #f0f0f0;
+  color: black;
+  flex-shrink: 0;
+}
+
+.matrix-empty {
+  font-size: 15px;
+  color: #555;
+  margin: 6px 0;
+}
+
+@media (max-width: $mobile-bp) {
+  .popup-content {
+    padding: 16px;
+  }
+
+  .project-item {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -1084,11 +1353,55 @@ html[data-theme="dark"]:not(:has(#{$excluded-dark-pages})) {
       border-color: white;
       box-shadow: inset 0 3px 0 0 white;
     }
+  }
 
-    // &.big {
-    //   .play-eyebrow {
-    //     color: #272727 !important;
-    //   }
-    // }
+  .list-category-card,
+  .popup-content,
+  .project-item {
+    background-color: $dark-bg;
+    border-color: $dark-border;
+    color: $dark-text;
+  }
+
+  .list-category-card h3,
+  .popup-header,
+  .popup-section h3 {
+    border-bottom-color: $dark-border;
+  }
+
+  .skill-list-row {
+    background-color: $dark-surface;
+    border-color: $dark-border;
+    color: $dark-text;
+
+    &:hover {
+      background-color: $dark-bg;
+      border-color: white;
+      box-shadow: inset 0 3px 0 0 white;
+    }
+  }
+
+  .skill-count-badge,
+  .project-item-tag {
+    background-color: $dark-bg;
+    border-color: $dark-border;
+    color: $dark-text;
+  }
+
+  .popup-header .close-btn {
+    color: white;
+  }
+
+  .project-item-title,
+  .project-item-link {
+    color: white !important;
+  }
+
+  .project-item-link:hover {
+    color: lightsteelblue !important;
+  }
+
+  .matrix-empty {
+    color: #b0b0b0 !important;
   }
 }

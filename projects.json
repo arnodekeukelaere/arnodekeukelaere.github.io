@@ -15,7 +15,7 @@
     "tech": [
       {
         "category": "Engine & code",
-        "items": ["s&box", "C#", "Razor (HTML + CSS + C#) for UI"]
+        "items": ["s&box", "C#", "Razor"]
       },
       {
         "category": "Art & Audio",
@@ -52,7 +52,7 @@
     "tech": [
       {
         "category": "Engine & code",
-        "items": ["s&box", "C#", "Razor (HTML + CSS + C#) for UI"]
+        "items": ["s&box", "C#", "Razor"]
       },
       {
         "category": "Art & audio",
@@ -303,6 +303,10 @@
       {
         "category": "Engine & code",
         "items": ["Garry's Mod (Source Engine)", "Lua", "Notepad++"]
+      },
+      {
+        "category": "Project management",
+        "items": "Tortoise SVN"
       }
     ],
     "links": [
@@ -326,7 +330,7 @@
     "tech": [
       {
         "category": "Engine & code",
-        "items": ["s&box", "C#"]
+        "items": ["s&box", "C#", "Razor"]
       },
       {
         "category": "Art & audio",
@@ -514,7 +518,7 @@
       },
       {
         "category": "Art & audio",
-        "items": ["Adobe Photoshop, Tiled, Bfxr"]
+        "items": ["Adobe Photoshop", "Tiled", "Bfxr"]
       }
     ],
     "screenshots": [

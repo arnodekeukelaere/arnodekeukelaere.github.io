@@ -10,148 +10,15 @@
   <title>Project browser</title>
   <style>
     body {
-      font-family: 'Roboto', Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.15;
-      margin: 0;
-      background: white;
-      padding: 20px 0;
-      /* adjust to what looks good on mobile */
-      margin-top: 40px;
-    }
-
-    p,
-    li {
-      margin-top: 6px;
-      /* paragraph spacing before */
-      margin-bottom: 0px;
-      /* paragraph spacing after */
-      font-size: 16px;
-      /* increase from 14px to 16px */
-    }
-
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      font-family: 'Roboto', Arial, sans-serif;
-      line-height: 1.15;
-      margin-top: 6px;
-      margin-bottom: 0px;
-    }
-
-    * {
-      box-sizing: border-box;
-      line-height: 1.15;
-      font-family: 'Roboto', Arial, sans-serif;
-    }
-
-    .portfolio-wrapper {
-      /* border: 1px solid #ccc; */
-      /* border around entire portfolio */
-      padding: 20px;
-      /* spacing so content isn’t stuck to border */
-      border-radius: 0px;
-      /* optional: rounded corners */
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 10px 20px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      color: darkgray;
-      align-items: flex-start;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 0 0 auto;
-    }
-
-    .filter-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-buttons button {
-      padding: 10px 15px;
-      border: 1px solid lightgray;
-      /* keeps space reserved */
-      border-top: 1px solid lightgray;
-      /* reserve space for 3px top border */
-      background: transparent;
-      color: #555;
-      /* dark gray text */
-      font-size: 14px;
-      cursor: pointer;
-      transition: box-shadow 0.125s ease, border-color 0.125s ease;
-      position: relative;
-    }
-
-    .filter-buttons button:hover {
-      border-color: black;
-      /* thin black border on hover */
-
-      box-shadow: inset 0 3px 0 0 black;
-      /* 3px top line, like projects */
-    }
-
-    .filter-buttons button.active {
-      background: black;
-      color: white;
-      border-color: black;
-      box-shadow: inset 0 3px 0 0 black;
-      /* black top line */
-    }
-
-    .filter-buttons button.active:hover {
-      background: #333;
-      /* dark gray background instead of full black */
-      color: white;
-      border-color: #333;
-      box-shadow: inset 0 3px 0 0 white;
-      /* white top line, clearly visible */
+      margin-top: 70px;
+      margin-bottom: 70px;
     }
 
     .projects {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
 
-    .project {
-      display: flex;
-      align-items: flex-start;
-      gap: 15px;
-      border: 1px solid #ccc;
-      /* regular border for all sides */
-      border-top: 1px solid #ccc;
-      /* keep layout consistent */
-      padding: 10px;
-      text-decoration: none;
-      color: black;
-      transition: box-shadow 0.125s ease;
-      position: relative;
-    }
-
-    .project:hover {
-      /* visual top border appears */
-      box-shadow: inset 0 3px 0 0 black;
-      /* 3px top line */
-      border-color: black;
-    }
-
-    .project:hover h2 {
-      text-decoration: underline;
     }
 
     .thumbnail {
@@ -160,30 +27,6 @@
       background: lightgray;
       flex-shrink: 0;
       object-fit: cover;
-    }
-
-    .project-info {
-      flex: 1;
-    }
-
-    .project h2 {
-      margin: 0;
-      font-size: 20px;
-      text-decoration: underline;
-      text-decoration-color: transparent;
-    }
-
-    .project p {
-      margin: 5px 0;
-    }
-
-    .project a {
-      color: black;
-    }
-
-    .release-date {
-      color: darkgray;
-      font-size: 16px;
     }
 
     .tags {
@@ -196,10 +39,8 @@
     .tag {
       padding: 4px 8px;
       background: #ebebeb;
-      /* subtle light gray */
       font-size: 14px;
       color: #555;
-      /* dark gray text */
     }
 
     .no-results {
@@ -209,8 +50,6 @@
       padding: 2rem;
       background: #fffbea;
       border: 1px solid #facc15;
-      /* amber-400 style */
-
       margin: 1rem 0;
       text-align: center;
       font-size: 0.95rem;
@@ -236,7 +75,6 @@
       padding: 0.5rem 1rem;
       background: #facc15;
       border: none;
-
       cursor: pointer;
       transition: background 0.2s ease-in-out;
     }
@@ -245,56 +83,16 @@
       background: #eab308;
     }
 
-    .drive-debug {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #777;
-    }
-
-    .drive-debug a {
-      color: #777;
-      text-decoration: none;
-    }
-
-    .drive-debug a:hover {
-      text-decoration: underline;
-      color: #333;
-    }
-
-    .filter-buttons {
-      gap: 6px;
-    }
-
-    .filter-buttons button {
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    /* Tablet: single column, moderately small thumbnails */
     @media (max-width: 1200px) {
       .projects {
         grid-template-columns: 1fr;
       }
+    }
 
-      /* Phone: single column, tiny thumbnails */
-      @media (max-width: 600px) {
-        .projects {
-          grid-template-columns: 1fr;
-        }
-
-        .thumbnail {
-          width: 64px;
-          height: 64px;
-        }
-
-        .filter-buttons {
-          gap: 4px;
-        }
-
-        .filter-buttons button {
-          padding: 4px 6px;
-          font-size: 12px;
-        }
+    @media (max-width: 600px) {
+      .thumbnail {
+        width: 64px;
+        height: 64px;
       }
     }
   </style>
@@ -303,7 +101,7 @@
 <body>
   <div id="site-nav"></div>
 
-  <div class="portfolio-wrapper">
+  <div class="portfolio-wrapper content-padding">
     <div class="filters">
       <div class="filter-group">
         <div>Type:</div>

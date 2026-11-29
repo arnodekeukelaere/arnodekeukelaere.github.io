@@ -32,7 +32,7 @@
       <li>
         <div class="menu-row">
           <span class="submenu-spacer" aria-hidden="true"></span>
-          <a href="/project-browser.html">🔍 Project Browser</a>
+          <a href="/project-browser.html">🔍 Project browser</a>
         </div>
       </li>
             
@@ -43,7 +43,7 @@
                 <polyline points="9 6 15 12 9 18"></polyline>
             </svg>
             </button>
-            <a href="/professional-work.html">💼 Professional Work</a>
+            <a href="/professional-work.html">💼 Professional work</a>
         </div>
         <ul class="submenu" data-category="Professional"></ul>
         </li>
@@ -55,7 +55,7 @@
                 <polyline points="9 6 15 12 9 18"></polyline>
             </svg>
             </button>
-            <a href="/personal-projects.html">💖 Personal Projects</a>
+            <a href="/personal-projects.html">💖 Personal projects</a>
         </div>
         <ul class="submenu" data-category="Personal"></ul>
         </li>
@@ -67,10 +67,17 @@
                 <polyline points="9 6 15 12 9 18"></polyline>
             </svg>
             </button>
-            <a href="/school-projects.html">🎓 School Projects</a>
+            <a href="/school-projects.html">🎓 School projects</a>
         </div>
         <ul class="submenu" data-category="School"></ul>
         </li>
+
+      <li>
+        <div class="menu-row">
+          <span class="submenu-spacer" aria-hidden="true"></span>
+          <a href="/skill-matrix.html">🧠 Skill matrix</a>
+        </div>
+      </li>
 
       <li>
         <div class="menu-row">
@@ -289,6 +296,17 @@
       date.textContent = "Release date: " + project.release;
       date.className = "release-date";
       info.appendChild(date);
+    }
+
+    // Add tech information if available
+    if (project.tech && Array.isArray(project.tech)) {
+      // Use the renderTechInfo function for consistent styling
+      const techHtml = window.SiteUtils.renderTechInfo(project.tech);
+      if (techHtml) {
+        const techContainer = document.createElement("div");
+        techContainer.innerHTML = techHtml;
+        info.appendChild(techContainer);
+      }
     }
 
     if (showTags) {
@@ -644,6 +662,25 @@
     loadImageWithFallback,
     createProjectCard,
     fetchJson,
+    renderTechInfo: function(techInfo) {
+      if (!techInfo || !Array.isArray(techInfo)) return '';
+
+      let techHtml = '<div class="tech-info">';
+      techInfo.forEach(item => {
+        if (item.name && item.version) {
+          techHtml += `<div class="tech-item">
+            <span class="tech-name">${item.name}</span>
+            <span class="tech-version">v${item.version}</span>
+          </div>`;
+        } else if (item.name) {
+          techHtml += `<div class="tech-item">
+            <span class="tech-name">${item.name}</span>
+          </div>`;
+        }
+      });
+      techHtml += '</div>';
+      return techHtml;
+    }
   };
 
   // Run automatically on every page
