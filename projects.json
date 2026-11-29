@@ -1,5 +1,29 @@
 [
   {
+    "title": "Project 3",
+    "url": "",
+    "description": "",
+    "tags": ["Professional", "C++", "Unreal", "2020s"],
+    "platforms": ["PC", "Console"],
+    "company": "d3t",
+    "tech": [
+      {
+        "category": "Engine & code",
+        "items": ["C++", "Unreal Engine 5"]
+      },
+      {
+        "category": "Tools",
+        "items": ["P4V"]
+      },
+      {
+        "category": "Platforms",
+        "items": ["PC"]
+      }
+    ],
+    "links": [],
+    "hidden": true
+  },
+  {
     "title": "Ball After Life",
     "url": "personal-projects/ball-after-life.html",
     "description": "A pinball game about the after life being a game of chance made for a game jam.",
@@ -34,7 +58,8 @@
     "links": [
       "https://sbox.game/clubthirtythree/ball_after_life",
       "https://steamcommunity.com/sharedfiles/filedetails/?id=3831643525"
-    ]
+    ],
+    "hidden": true
   },
   {
     "title": "Keep Munching Y’all",
@@ -73,7 +98,8 @@
     "links": [
       "https://sbox.game/clubthirtythree/keepmunchingyall",
       "https://steamcommunity.com/sharedfiles/filedetails/?id=3831636346"
-    ]
+    ],
+    "hidden": true
   },
   {
     "title": "Fifa Heroes",
@@ -104,6 +130,54 @@
       "https://apps.apple.com/gb/app/fifa-heroes-football-action/id6760320099",
       "https://www.playfifaheroes.com/"
     ]
+  },
+  {
+    "title": "Project 2",
+    "url": "",
+    "description": "",
+    "tags": ["Professional", "C++", "Unreal", "2020s"],
+    "platforms": ["PC", "Console"],
+    "company": "d3t",
+    "tech": [
+      {
+        "category": "Engine & code",
+        "items": ["C++", "Unreal Engine 4"]
+      },
+      {
+        "category": "Tools",
+        "items": ["P4V"]
+      },
+      {
+        "category": "Platforms",
+        "items": ["PC"]
+      }
+    ],
+    "links": [],
+    "hidden": true
+  },
+  {
+    "title": "Project 1",
+    "url": "",
+    "description": "",
+    "tags": ["Professional", "C++", "Unreal", "2020s"],
+    "platforms": ["PC", "Console"],
+    "company": "d3t",
+    "tech": [
+      {
+        "category": "Engine & code",
+        "items": ["C++", "Unreal Engine 4"]
+      },
+      {
+        "category": "Tools",
+        "items": ["P4V"]
+      },
+      {
+        "category": "Platforms",
+        "items": ["PC"]
+      }
+    ],
+    "links": [],
+    "hidden": true
   },
   {
     "title": "Vampire: The Masquerade - Bloodhunt",
@@ -216,7 +290,7 @@
     "title": "De Stemmels",
     "url": "professional-work/de-stemmels.html",
     "description": "VR/AR educational boardgame for iOS and Android.",
-    "release": 2023,
+    "release": 2018,
     "thumbnail": "https://lh3.googleusercontent.com/d/1R5PCZ05WlkIvF7A2GCe8Unqz1yCXgfes",
     "driveViewer": "https://drive.google.com/file/d/1R5PCZ05WlkIvF7A2GCe8Unqz1yCXgfes/view",
     "tags": ["Professional", "C#", "Unity", "2010s"],

@@ -69,6 +69,11 @@
       pointer-events: none;
     }
 
+    .toggle-container {
+      margin-bottom: 20px;
+      display: block; /* Will be overridden by JavaScript if no hidden projects */
+    }
+
     input[type=checkbox] {
       width: 20px;
       height: 20px;
@@ -79,9 +84,9 @@
       accent-color: #e8e6e3;
     }
 
-    .project .thumbnail{
-      width:180px;
-      height:180px;
+    .project .thumbnail {
+      width: 180px;
+      height: 180px;
     }
   </style>
 </head>
@@ -136,18 +141,21 @@
         );
       }
 
-      // Count hidden projects
-      hiddenProjectCount = projects.filter(
-        p => p.tags && p.tags.includes("Personal") && p.hidden
-      ).length;
+      // Count hidden projects only if toggle is visible (i.e., if there are any hidden projects)
+      const toggleContainer = document.querySelector('.toggle-container');
+      if (toggleContainer && toggleContainer.style.display !== 'none') {
+        hiddenProjectCount = projects.filter(
+          p => p.tags && p.tags.includes("Personal") && p.hidden
+        ).length;
 
-      // Update the hidden count in the toggle label
-      const hiddenCountElement = document.getElementById('hiddenCount');
-      if (hiddenCountElement) {
-        hiddenCountElement.textContent = hiddenProjectCount;
+        // Update the hidden count in the toggle label
+        const hiddenCountElement = document.getElementById('hiddenCount');
+        if (hiddenCountElement) {
+          hiddenCountElement.textContent = hiddenProjectCount;
+        }
       }
 
-      // Add hidden projects tally at the top
+      // Add hidden projects tally at the top (only if there are hidden projects)
       if (hiddenProjectCount > 0) {
         const hiddenTally = document.createElement("div");
         hiddenTally.className = "hidden-projects-tally";
@@ -214,6 +222,18 @@
       const container = document.getElementById("projects");
       try {
         projects = await window.SiteUtils.fetchJson("projects.json");
+
+        // Check if there are any hidden projects
+        const hasHiddenProjects = projects.some(project =>
+          project.tags && project.tags.includes("Personal") && project.hidden
+        );
+
+        // Hide toggle checkbox if no hidden projects exist
+        const toggleContainer = document.querySelector('.toggle-container');
+        if (toggleContainer) {
+          toggleContainer.style.display = hasHiddenProjects ? 'block' : 'none';
+        }
+
         // Load saved toggle state
         showHiddenProjects = localStorage.getItem('showHiddenPersonalProjects') === 'true';
 
