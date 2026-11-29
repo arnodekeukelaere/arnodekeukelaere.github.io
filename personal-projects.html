@@ -185,7 +185,9 @@
         container.appendChild(periodHeader);
 
         periodProjects.forEach(project => {
-          container.appendChild(window.SiteUtils.createProjectCard(project));
+          container.appendChild(window.SiteUtils.createProjectCard(project, {
+            showHidden: showHiddenProjects
+          }));
         });
       });
 

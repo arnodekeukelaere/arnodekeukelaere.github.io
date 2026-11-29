@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="shared-styles.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <title>Skill Matrix</title>
+    <style>
+        .popup-section--empty {
+            opacity: 0.45;
+        }
+    </style>
 </head>
 
 <body>
@@ -28,6 +33,11 @@
             <div class="filter-group">
                 <div>Category:</div>
                 <div class="filter-buttons" id="categoryFilters"></div>
+            </div>
+
+            <div class="filter-group">
+                <div>State:</div>
+                <div class="filter-buttons" id="hiddenFilters"></div>
             </div>
         </section>
 
@@ -75,6 +85,12 @@
             { key: "platforms", label: "Platforms", icon: "📱" }
         ];
 
+        const POPUP_SECTIONS = [
+            { group: "Personal", heading: "Personal project(s)", emptyText: "No personal projects found using this skill." },
+            { group: "Professional", heading: "Professional work", emptyText: "No professional work found using this skill." },
+            { group: "School", heading: "School project(s)", emptyText: "No school projects found using this skill." }
+        ];
+
         const matrixFilters = {
             Period: ["2020s", "2010s", "2000s"],
             Category: ["Professional", "Personal", "School"]
@@ -82,7 +98,8 @@
 
         const activeMatrixFilters = {
             Period: new Set(),
-            Category: new Set()
+            Category: new Set(),
+            includeHidden: true
         };
 
         let allProjectsCache = [];
@@ -181,11 +198,12 @@
             return groups;
         }
 
-        function filterProjects(projects, periodSet, categorySet) {
+        function filterProjects(projects, periodSet, categorySet, includeHidden) {
             const periods = [...periodSet].map(v => String(v).toLowerCase());
             const categories = [...categorySet].map(v => String(v).toLowerCase());
 
             return projects.filter(project => {
+                if (!includeHidden && project.hidden) return false;
                 const tags = Array.isArray(project.tags) ? project.tags.map(t => String(t).toLowerCase()) : [];
                 const periodMatch = !periods.length || periods.some(p => tags.includes(p));
                 const categoryMatch = !categories.length || categories.some(c => tags.includes(c));
@@ -288,15 +306,16 @@
                 buckets[getProjectGroup(project)].push(project);
             });
 
-            popupBody.innerHTML = ["Personal", "Professional", "School"].map(sectionName => {
-                const items = buckets[sectionName];
-                const bodyHtml = items.length > 0
-                    ? `<ul>${items.map(renderProjectRow).join("")}</ul>`
-                    : `<p class="matrix-empty">No ${sectionName.toLowerCase()} projects found using this skill.</p>`;
+            popupBody.innerHTML = POPUP_SECTIONS.map(section => {
+                const items = buckets[section.group];
+                const isEmpty = items.length === 0;
+                const bodyHtml = isEmpty
+                    ? `<p class="matrix-empty">${section.emptyText}</p>`
+                    : `<ul>${items.map(renderProjectRow).join("")}</ul>`;
 
                 return `
-                    <section class="popup-section">
-                        <h3>${sectionName} (${items.length})</h3>
+                    <section class="popup-section${isEmpty ? " popup-section--empty" : ""}">
+                        <h3>${section.heading} (${items.length})</h3>
                         ${bodyHtml}
                     </section>
                 `;
@@ -313,7 +332,8 @@
             window.filteredProjects = filterProjects(
                 allProjectsCache,
                 activeMatrixFilters.Period,
-                activeMatrixFilters.Category
+                activeMatrixFilters.Category,
+                activeMatrixFilters.includeHidden
             );
             const skillsByCategory = groupSkillsByCategory(getAllSkills(window.filteredProjects));
 
@@ -349,13 +369,29 @@
                     container.appendChild(btn);
                 });
             }
+
+            const hiddenContainer = document.getElementById("hiddenFilters");
+            if (hiddenContainer) {
+                hiddenContainer.innerHTML = "";
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Include WIP";
+                if (activeMatrixFilters.includeHidden) {
+                    btn.classList.add("active");
+                }
+                btn.addEventListener("click", () => {
+                    activeMatrixFilters.includeHidden = !activeMatrixFilters.includeHidden;
+                    btn.classList.toggle("active", activeMatrixFilters.includeHidden);
+                    applyFiltersAndRender();
+                });
+                hiddenContainer.appendChild(btn);
+            }
         }
 
         async function initSkillPicker() {
             try {
                 const projects = await window.SiteUtils.fetchJson("projects.json");
-                // Filter out hidden projects for skill matrix display
-                allProjectsCache = Array.isArray(projects) ? projects.filter(p => !p.hidden) : [];
+                allProjectsCache = Array.isArray(projects) ? projects : [];
                 window.filteredProjects = allProjectsCache;
 
                 renderMatrixFilters();
