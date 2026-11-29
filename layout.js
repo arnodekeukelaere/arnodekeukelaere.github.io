@@ -35,6 +35,13 @@
           <a href="/project-browser.html">🔍 Project browser</a>
         </div>
       </li>
+
+      <li>
+        <div class="menu-row">
+          <span class="submenu-spacer" aria-hidden="true"></span>
+          <a href="/skill-matrix.html">📋 Skill matrix</a>
+        </div>
+      </li>
             
         <li class="has-submenu">
         <div class="menu-row">
@@ -71,13 +78,6 @@
         </div>
         <ul class="submenu" data-category="School"></ul>
         </li>
-
-      <li>
-        <div class="menu-row">
-          <span class="submenu-spacer" aria-hidden="true"></span>
-          <a href="/skill-matrix.html">🧠 Skill matrix</a>
-        </div>
-      </li>
 
       <li>
         <div class="menu-row">
@@ -662,11 +662,11 @@
     loadImageWithFallback,
     createProjectCard,
     fetchJson,
-    renderTechInfo: function(techInfo) {
-      if (!techInfo || !Array.isArray(techInfo)) return '';
+    renderTechInfo: function (techInfo) {
+      if (!techInfo || !Array.isArray(techInfo)) return "";
 
       let techHtml = '<div class="tech-info">';
-      techInfo.forEach(item => {
+      techInfo.forEach((item) => {
         if (item.name && item.version) {
           techHtml += `<div class="tech-item">
             <span class="tech-name">${item.name}</span>
@@ -678,9 +678,9 @@
           </div>`;
         }
       });
-      techHtml += '</div>';
+      techHtml += "</div>";
       return techHtml;
-    }
+    },
   };
 
   // Run automatically on every page
