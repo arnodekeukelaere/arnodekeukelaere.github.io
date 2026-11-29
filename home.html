@@ -187,6 +187,14 @@
       opacity: 0.8;
     }
 
+    /* Mobile responsiveness for both grids */
+    @media (max-width: 800px) {
+      .first-row-grid,
+      .second-row-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Medium / tablet screens: 2 columns with tighter padding */
     @media (max-width: 1180px) {
       .button-grid {
