@@ -241,12 +241,14 @@
       const container = document.getElementById("projects");
       try {
         projects = await window.SiteUtils.fetchJson("projects.json");
+        // Filter out hidden projects
+        projects = projects.filter(p => !p.hidden);
         renderFilters();
         renderProjects();
       } catch (error) {
         console.error("Error fetching projects:", error);
         container.innerHTML =
-          `<p style="color: red;">Could not load project data. Make sure you are running via a local server.</p>`;
+          `<p style="color: red;">Could not load project data.</p>`;
       }
     }
 

@@ -97,7 +97,7 @@
   <!-- Footer with social links -->
   <footer class="dark-mode-footer">
     <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
-      🌙
+      🌚
     </button>
   </footer>
 
@@ -229,6 +229,7 @@
       showCategory = false,
       showRelease = true,
       showTags = false,
+      showHidden = true,
     } = options;
 
     const rawUrl = (project.url || "#").trim();
@@ -296,6 +297,13 @@
       date.textContent = "Release date: " + project.release;
       date.className = "release-date";
       info.appendChild(date);
+    }
+
+    const hide = !showHidden && project.hidden;
+
+    // If the project should be hidden, return null instead of creating the card
+    if (hide) {
+      return null;
     }
 
     // Add tech information if available
@@ -476,7 +484,7 @@
       effectiveDark ? "dark" : "light",
     );
     document.body.setAttribute("data-theme", effectiveDark ? "dark" : "light");
-    if (toggleBtn) toggleBtn.innerHTML = effectiveDark ? "☀️" : "🌙";
+    if (toggleBtn) toggleBtn.innerHTML = effectiveDark ? "☀️" : "🌚";
 
     localStorage.setItem("darkMode", String(effectiveDark));
     document.dispatchEvent(
@@ -537,7 +545,7 @@
         .forEach((submenu) => {
           const category = submenu.getAttribute("data-category");
           const matchingProjects = projects
-            .filter((p) => p.tags && p.tags.includes(category))
+            .filter((p) => p.tags && p.tags.includes(category) && !p.hidden)
             .sort((a, b) => (b.release || 0) - (a.release || 0));
 
           submenu.innerHTML = "";

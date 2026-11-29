@@ -189,6 +189,7 @@
 
     /* Mobile responsiveness for both grids */
     @media (max-width: 800px) {
+
       .first-row-grid,
       .second-row-grid {
         grid-template-columns: 1fr;
@@ -330,7 +331,7 @@
             </svg>
             <div class="btn-content">
               <span class="btn-title">Skill matrix</span>
-              <span class="eyebrow">Browse my technical skills</span>
+              <span class="eyebrow">Browse my technical skills with filters</span>
             </div>
           </div>
         </a>
@@ -400,19 +401,23 @@
       try {
         const projects = await window.SiteUtils.fetchJson("projects.json");
         [...projects]
+          .filter(project => !project.hidden) // Filter out hidden projects first
           .sort((a, b) => b.release - a.release)
-          .slice(0, 4)
+          .slice(0, 2)
           .forEach((project) => {
-            container.appendChild(
-              window.SiteUtils.createProjectCard(project, {
-                showCategory: true,
-                showRelease: false,
-              })
-            );
+            const card = window.SiteUtils.createProjectCard(project, {
+              showCategory: true,
+              showRelease: false,
+              showHidden: false
+            });
+            // Only append if card is not null (i.e., not hidden)
+            if (card) {
+              container.appendChild(card);
+            }
           });
       } catch (error) {
         console.error("Error fetching data:", error);
-        container.innerHTML = `<p style="color: red;">Could not load project data. Make sure you are running via a local server.</p>`;
+        container.innerHTML = `<p style="color: red;">Could not load project data.</p>`;
       }
     })();
   </script>

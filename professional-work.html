@@ -11,6 +11,12 @@
   <style>
     body {
       margin-top: 60px;
+
+      .hidden-projects-tally {
+        color: #464646;
+        line-height: 1;
+        white-space: nowrap;
+      }
     }
 
     .projects {
@@ -58,6 +64,7 @@
     // ---------- data ----------
     let projects = [];
     let companies = [];
+    let hiddenProjectCount = 0;
 
     // ---------- UI rendering ----------
     function renderProjects() {
@@ -65,8 +72,13 @@
       container.innerHTML = "";
 
       const professionalProjects = projects.filter(
-        p => p.tags && p.tags.includes("Professional")
+        p => p.tags && p.tags.includes("Professional") && !p.hidden
       );
+
+      // Count hidden projects
+      hiddenProjectCount = projects.filter(
+        p => p.tags && p.tags.includes("Professional") && p.hidden
+      ).length;
 
       // Group projects by company
       const projectsByCompany = {};
@@ -77,6 +89,14 @@
         }
         projectsByCompany[company].push(project);
       });
+
+      // Add hidden projects tally at the top
+      if (hiddenProjectCount > 0) {
+        const hiddenTally = document.createElement("div");
+        hiddenTally.className = "hidden-projects-tally";
+        hiddenTally.innerHTML = `<p>${hiddenProjectCount} unannounced / unreleased title(s) hidden.</p>`;
+        container.appendChild(hiddenTally);
+      }
 
       // Render each company group
       Object.entries(projectsByCompany).forEach(([companyName, companyProjects], index) => {
@@ -128,7 +148,7 @@
       } catch (error) {
         console.error("Error fetching data:", error);
         container.innerHTML =
-          `<p style="color: red;">Could not load project data. Make sure you are running via a local server.</p>`;
+          `<p style="color: red;">Could not load project data.</p>`;
       }
     }
 

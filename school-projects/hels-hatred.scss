@@ -278,7 +278,7 @@ body.page-hels-hatred {
   }
 
   .tech-list {
-    list-style: none !important;
+    // list-style: none !important;
     padding: 0 !important;
     margin: 0;
     display: flex;
@@ -286,6 +286,8 @@ body.page-hels-hatred {
     gap: 0.5rem;
 
     li {
+      list-style: none;
+
       @include hud-inset-box($color-obsidian-card, 1px, 2px);
       margin: 0 !important;
       padding: 0.35rem 0.8rem;

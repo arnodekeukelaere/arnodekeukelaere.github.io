@@ -249,6 +249,14 @@
         function renderProjectRow(project) {
             const titleText = project.title || "Untitled Project";
             const url = getProjectUrl(project);
+            // For hidden projects, show as "Unannounced project" without URL
+            if (project.hidden) {
+                return `
+                    <li class="project-item">
+                        <span class="project-item-title">Unannounced project</span>
+                    </li>
+                `;
+            }
             const titleHtml = url
                 ? `<a class="project-item-link" href="${url}" target="_blank" rel="noopener noreferrer">${titleText}</a>`
                 : `<span class="project-item-title">${titleText}</span>`;
@@ -346,7 +354,8 @@
         async function initSkillPicker() {
             try {
                 const projects = await window.SiteUtils.fetchJson("projects.json");
-                allProjectsCache = Array.isArray(projects) ? projects : [];
+                // Filter out hidden projects for skill matrix display
+                allProjectsCache = Array.isArray(projects) ? projects.filter(p => !p.hidden) : [];
                 window.filteredProjects = allProjectsCache;
 
                 renderMatrixFilters();
@@ -365,7 +374,7 @@
             } catch (error) {
                 console.error("Error initializing skill picker:", error);
                 document.querySelector(".portfolio-wrapper").innerHTML +=
-                    '<p style="color: red; text-align: center;">Could not load project data. Make sure you are running via a local server.</p>';
+                    '<p style="color: red; text-align: center;">Could not load project data.</p>';
             }
         }
 

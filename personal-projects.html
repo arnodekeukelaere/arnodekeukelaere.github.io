@@ -41,6 +41,35 @@
         height: 200px;
       }
     }
+
+    /* Label */
+    .toggle-label {
+      color: #464646;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Toggle + label wrapper */
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding-bottom: 8px;
+    }
+
+    /* Hide native checkbox */
+    .toggle-switch input {
+      /* position: absolute; */
+      /* opacity: 0; */
+      pointer-events: none;
+    }
+
+    input[type=checkbox] {
+      width: 20px;
+      height: 20px;
+      accent-color: #181a1b;
+    }
   </style>
 </head>
 
@@ -55,6 +84,14 @@
       Below are the projects I've managed to complete and publish (and still look back on fondly enough to share here!).
     </p>
 
+    <div class="toggle-container">
+      <label class="toggle-switch">
+        <input type="checkbox" id="showHiddenToggle">
+        <span class="slider"></span>
+        <span class="toggle-label">Show work in progress projects (<span id="hiddenCount">0</span>)</span>
+      </label>
+    </div>
+
     <div class="projects" id="projects"></div>
 
     <!-- Return to home button instead of "Other things to click on" section -->
@@ -66,15 +103,44 @@
   <script>
     // ---------- data ----------
     let projects = [];
+    let hiddenProjectCount = 0;
+    let showHiddenProjects = false;
 
     // ---------- UI rendering ----------
     function renderProjects() {
       const container = document.getElementById("projects");
       container.innerHTML = "";
 
-      const personalProjects = projects.filter(
-        p => p.tags && p.tags.includes("Personal")
-      );
+      // Determine which projects to show based on toggle state
+      let personalProjects;
+      if (showHiddenProjects) {
+        personalProjects = projects.filter(
+          p => p.tags && p.tags.includes("Personal")
+        );
+      } else {
+        personalProjects = projects.filter(
+          p => p.tags && p.tags.includes("Personal") && !p.hidden
+        );
+      }
+
+      // Count hidden projects
+      hiddenProjectCount = projects.filter(
+        p => p.tags && p.tags.includes("Personal") && p.hidden
+      ).length;
+
+      // Update the hidden count in the toggle label
+      const hiddenCountElement = document.getElementById('hiddenCount');
+      if (hiddenCountElement) {
+        hiddenCountElement.textContent = hiddenProjectCount;
+      }
+
+      // Add hidden projects tally at the top
+      if (hiddenProjectCount > 0) {
+        const hiddenTally = document.createElement("div");
+        hiddenTally.className = "hidden-projects-tally";
+        // hiddenTally.innerHTML = `<p><strong>Unannounced projects (${hiddenProjectCount})</strong></p>`;
+        container.appendChild(hiddenTally);
+      }
 
       // Group projects by work period
       const projectsByPeriod = {};
@@ -133,6 +199,15 @@
       const container = document.getElementById("projects");
       try {
         projects = await window.SiteUtils.fetchJson("projects.json");
+        // Load saved toggle state
+        showHiddenProjects = localStorage.getItem('showHiddenPersonalProjects') === 'true';
+
+        // Set the toggle state
+        const toggle = document.getElementById('showHiddenToggle');
+        if (toggle) {
+          toggle.checked = showHiddenProjects;
+        }
+
         renderProjects();
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -140,6 +215,20 @@
           `<p style="color: red;">Could not load project data. Make sure you are running via a local server.</p>`;
       }
     }
+
+    // Toggle handler
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggle = document.getElementById('showHiddenToggle');
+      if (toggle) {
+        toggle.addEventListener('change', function () {
+          showHiddenProjects = this.checked;
+          // Save state to localStorage
+          localStorage.setItem('showHiddenPersonalProjects', showHiddenProjects);
+          // Re-render projects
+          renderProjects();
+        });
+      }
+    });
 
     initPortfolio();
   </script>
