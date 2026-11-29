@@ -1,0 +1,37 @@
+# Portfolio Website — Master Instructions
+
+## Purpose
+
+This repository contains my **completed and functional portfolio website**.
+
+The main pages are:
+
+- `home.html`
+- `personal-projects.html`
+- `professional-work.html`
+- `project-browser.html`
+- `school-projects.html`
+
+The website is already designed, implemented, and working.
+
+Your role is now primarily:
+
+- **Adding new features**
+- **Adding new pages**
+- **Updating existing content**
+- **Refactoring existing page data into JSON**
+- **Making targeted bug fixes**
+- **Making targeted code improvements when explicitly requested**
+- **Maintaining the existing website without unnecessarily changing its architecture or appearance**
+
+### Most important rule
+
+**Do not treat this website as a project that needs to be redesigned, rebuilt, modernised, or architecturally improved.**
+
+The existing implementation is intentional.
+
+If I ask for a specific change, make that change while preserving everything else that already works.
+
+Do **not** proactively refactor unrelated code, redesign pages, replace technologies, reorganise the project, or introduce new frameworks unless I explicitly ask you to do so.
+
+---
