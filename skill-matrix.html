@@ -50,6 +50,7 @@
     <div id="site-footer"></div>
 
     <script src="layout.js"></script>
+
     <script>
         const consolidationMap = {
             "Affinity Photo 2": "Affinity Photo",
@@ -62,7 +63,9 @@
             "s&box": "Source Engine",
             "Garry's Mod (Source Engine)": "Source Engine",
             "3dsMax 2016": "3dsMax",
-            "3dsMax 2019": "3dsMax"
+            "3dsMax 2019": "3dsMax",
+            "Proprietary": "Other",
+            "Stencyl": "Other"
         };
 
         const CATEGORY_META = [
@@ -92,12 +95,13 @@
         function isEngine(skill) {
             const s = normalizeSkillName(skill);
             if (s === "SourceTree") return false;
+            if (s === "Other") return true;
             return ["Unreal", "Unity", "Godot", "CryEngine", "Source Engine"].some(k => s.includes(k));
         }
 
         function isCode(skill) {
             const s = normalizeSkillName(skill);
-            return ["JavaScript", "Python", "C++", "C#", "Java", "Go", "Rust", "Swift", "Kotlin", "Razor", "Lua", "ActionScript", "XML"].some(k => s.includes(k));
+            return ["JavaScript", "Python", "C++", "C#", "Java", "Go", "Rust", "Swift", "Kotlin", "Razor", "Lua", "ActionScript", "XML", "PHP"].some(k => s.includes(k));
         }
 
         function isSoftware(skill) {
@@ -124,19 +128,44 @@
             return "💻";
         }
 
+        function getProjectPlatformItems(project) {
+            if (Array.isArray(project.platforms) && project.platforms.length > 0) {
+                return project.platforms;
+            }
+            if (Array.isArray(project.tech)) {
+                const platformCat = project.tech.find(
+                    cat => cat && String(cat.category || cat.name || "").trim().toLowerCase() === "platforms"
+                );
+                if (platformCat && Array.isArray(platformCat.items)) {
+                    return platformCat.items;
+                }
+            }
+            return [];
+        }
+
+        function getProjectTechItems(project) {
+            if (!Array.isArray(project.tech)) return [];
+            const items = [];
+            project.tech.forEach(category => {
+                if (category && Array.isArray(category.items)) {
+                    items.push(...category.items);
+                }
+            });
+            return items;
+        }
+
         function getAllSkills(projects) {
             const allSkills = new Set();
             projects.forEach(project => {
-                if (Array.isArray(project.tech)) {
-                    project.tech.forEach(category => {
-                        if (category && Array.isArray(category.items)) {
-                            category.items.forEach(skill => {
-                                const normalized = normalizeSkillName(skill);
-                                if (normalized) allSkills.add(normalized);
-                            });
-                        }
-                    });
-                }
+                getProjectTechItems(project).forEach(skill => {
+                    const normalized = normalizeSkillName(skill);
+                    if (normalized) allSkills.add(normalized);
+                });
+
+                getProjectPlatformItems(project).forEach(platform => {
+                    const normalized = normalizeSkillName(platform);
+                    if (normalized) allSkills.add(normalized);
+                });
             });
             return Array.from(allSkills).sort((a, b) => a.localeCompare(b));
         }
@@ -166,11 +195,9 @@
 
         function getProjectsUsingSkill(projects, skill) {
             return projects.filter(project => {
-                if (!Array.isArray(project.tech)) return false;
-                return project.tech.some(category =>
-                    Array.isArray(category.items) &&
-                    category.items.some(item => normalizeSkillName(item) === skill)
-                );
+                const inTech = getProjectTechItems(project).some(item => normalizeSkillName(item) === skill);
+                if (inTech) return true;
+                return getProjectPlatformItems(project).some(item => normalizeSkillName(item) === skill);
             });
         }
 
