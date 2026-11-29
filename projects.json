@@ -47,7 +47,7 @@
       },
       {
         "category": "Tools",
-        "items": ["Various AI tools for productivity (ChatGPT & Gemini)"]
+        "items": ["ChatGPT", "Gemini", "GitHub"]
       }
     ],
     "screenshots": [
@@ -85,7 +85,7 @@
       },
       {
         "category": "Tools",
-        "items": ["Various AI tools (to help with writing code occasionally)"]
+        "items": ["ChatGPT", "Gemini", "GitHub"]
       }
     ],
     "screenshots": [
@@ -412,9 +412,7 @@
       },
       {
         "category": "Tools",
-        "items": [
-          "Various AI tools (mostly to help explain how s&box code works)"
-        ]
+        "items": ["ChatGPT", "GitHub"]
       }
     ],
     "screenshots": [
