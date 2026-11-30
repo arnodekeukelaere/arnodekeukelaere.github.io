@@ -232,11 +232,18 @@
                 card.appendChild(title);
 
                 const ul = document.createElement("ul");
-                const skills = skillsByCategory[meta.key] || [];
+                let skills = skillsByCategory[meta.key] || [];
 
                 if (skills.length === 0) {
                     ul.innerHTML = '<li class="matrix-empty">No matching skills</li>';
                 } else {
+                    // Sort skills by count in descending order
+                    skills = skills.sort((a, b) => {
+                        const countA = getProjectsUsingSkill(projects, a).length;
+                        const countB = getProjectsUsingSkill(projects, b).length;
+                        return countB - countA; // Descending order
+                    });
+
                     skills.forEach(skill => {
                         const count = getProjectsUsingSkill(projects, skill).length;
                         const li = document.createElement("li");
