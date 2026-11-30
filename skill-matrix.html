@@ -106,7 +106,18 @@
 
         function normalizeSkillName(skill) {
             const trimmed = String(skill || "").trim();
-            return consolidationMap[trimmed] || trimmed;
+            // First check if we have an exact match in consolidationMap
+            if (consolidationMap[trimmed]) {
+                return consolidationMap[trimmed];
+            }
+            // If no exact match, check for case-insensitive matches in consolidationMap
+            const lowerTrimmed = trimmed.toLowerCase();
+            for (const [key, value] of Object.entries(consolidationMap)) {
+                if (key.toLowerCase() === lowerTrimmed) {
+                    return value;
+                }
+            }
+            return trimmed;
         }
 
         function isEngine(skill) {
@@ -155,6 +166,13 @@
                 );
                 if (platformCat && Array.isArray(platformCat.items)) {
                     return platformCat.items;
+                } else if (platformCat && platformCat.items) {
+                    // Handle case where items is a single string instead of array
+                    if (Array.isArray(platformCat.items)) {
+                        return platformCat.items;
+                    } else {
+                        return [platformCat.items];
+                    }
                 }
             }
             return [];
@@ -166,6 +184,13 @@
             project.tech.forEach(category => {
                 if (category && Array.isArray(category.items)) {
                     items.push(...category.items);
+                } else if (category && category.items) {
+                    // Handle case where items is a single string instead of array
+                    if (Array.isArray(category.items)) {
+                        items.push(...category.items);
+                    } else {
+                        items.push(category.items);
+                    }
                 }
             });
             return items;
