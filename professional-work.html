@@ -96,14 +96,6 @@
         projectsByCompany[company].push(project);
       });
 
-      // Add hidden projects tally at the top
-      if (hiddenProjectCount > 0) {
-        const hiddenTally = document.createElement("div");
-        hiddenTally.className = "hidden-projects-tally";
-        hiddenTally.innerHTML = `<p>${hiddenProjectCount} unannounced / unreleased title(s) hidden.</p>`;
-        container.appendChild(hiddenTally);
-      }
-
       // Render each company group
       Object.entries(projectsByCompany).forEach(([companyName, companyProjects], index) => {
         const companyInfo = companies.find(c => c.title === companyName) || {
@@ -131,6 +123,39 @@
         companyHeader.appendChild(companyDesc);
 
         container.appendChild(companyHeader);
+
+        // Add hidden projects for this company
+        const hiddenProjects = projects.filter(
+          p => p.tags && p.tags.includes("Professional") && p.hidden && p.company === companyName
+        );
+
+        if (hiddenProjects.length > 0) {
+          const hiddenProjectCard = document.createElement("div");
+          hiddenProjectCard.className = "project";
+          hiddenProjectCard.style.border = "1px solid #ccc";
+          hiddenProjectCard.style.backgroundColor = "#f9f9f9";
+          hiddenProjectCard.style.padding = "15px";
+          hiddenProjectCard.style.marginBottom = "10px";
+
+          const hiddenInfo = document.createElement("div");
+          hiddenInfo.className = "project-info";
+
+          const hiddenTitle = document.createElement("h2");
+          hiddenTitle.textContent = `${hiddenProjects.length} unannounced / unreleased title(s) hidden.`;
+          hiddenTitle.style.margin = "0 0 10px 0";
+          hiddenInfo.appendChild(hiddenTitle);
+
+          // Add a note that these projects are not shown
+          const hiddenNote = document.createElement("p");
+          hiddenNote.textContent = "These projects are not listed here but are part of my professional work experience.";
+          hiddenNote.style.margin = "0";
+          hiddenNote.style.fontStyle = "italic";
+          hiddenNote.style.color = "#666";
+          hiddenInfo.appendChild(hiddenNote);
+
+          hiddenProjectCard.appendChild(hiddenInfo);
+          container.appendChild(hiddenProjectCard);
+        }
 
         companyProjects.forEach(project => {
           container.appendChild(window.SiteUtils.createProjectCard(project));
