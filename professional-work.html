@@ -133,24 +133,35 @@
           const hiddenProjectCard = document.createElement("div");
           hiddenProjectCard.className = "project";
           hiddenProjectCard.style.border = "1px solid #ccc";
-          hiddenProjectCard.style.backgroundColor = "#f9f9f9";
           hiddenProjectCard.style.padding = "15px";
           hiddenProjectCard.style.marginBottom = "10px";
+
+          // Add thumbnail
+          const thumb = document.createElement("img");
+          thumb.className = "thumbnail";
+          thumb.alt = "Hidden projects thumbnail";
+          thumb.src =
+            "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+          hiddenProjectCard.appendChild(thumb);
+          thumb.style.maxHeight = "48px";
+
+          // Load the image with fallbacks
+          const hiddenThumbnailUrl = "https://drive.google.com/thumbnail?id=16i-YnIYo9gVbk8yug9Lyh1bKUHtZTEbC&sz=w1000";
+          window.SiteUtils.loadImageWithFallback(thumb, hiddenThumbnailUrl);
 
           const hiddenInfo = document.createElement("div");
           hiddenInfo.className = "project-info";
 
-          const hiddenTitle = document.createElement("h2");
-          hiddenTitle.textContent = `${hiddenProjects.length} unannounced / unreleased title(s) hidden.`;
-          hiddenTitle.style.margin = "0 0 10px 0";
+          const hiddenTitle = document.createElement("p");
+          hiddenTitle.textContent = `${hiddenProjects.length} unannounced / unreleased title(s).`;
+          hiddenTitle.style.fontWeight = 600;
           hiddenInfo.appendChild(hiddenTitle);
 
           // Add a note that these projects are not shown
           const hiddenNote = document.createElement("p");
-          hiddenNote.textContent = "These projects are not listed here but are part of my professional work experience.";
+          hiddenNote.textContent = "These projects are not listed here (yet) but are part of my professional work experience.";
           hiddenNote.style.margin = "0";
-          hiddenNote.style.fontStyle = "italic";
-          hiddenNote.style.color = "#666";
+          hiddenNote.style.color = "darkgray";
           hiddenInfo.appendChild(hiddenNote);
 
           hiddenProjectCard.appendChild(hiddenInfo);
