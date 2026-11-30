@@ -292,6 +292,39 @@ h1 {
   }
 }
 
+// Hidden version
+.project-hidden {
+  align-items: center;
+
+  &:hover {
+    border-color: #ccc;
+    box-shadow: inset 0 0 0 0 black;
+  }
+
+  .thumbnail {
+    max-width: 200px;
+    max-height: 58px;
+    background: lightgray;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .hidden-info {
+    flex: 1;
+
+    .hidden-title {
+      font-weight: 600;
+      text-indent: 0;
+    }
+
+    .hidden-note {
+      // margin: 5px 0;
+      font-size: 20px;
+      color: darkgray;
+    }
+  }
+}
+
 // ===================================
 // Footer & Dark Mode Toggle
 // ===================================
@@ -1405,5 +1438,25 @@ html[data-theme="dark"]:not(:has(#{$excluded-dark-pages})) {
 
   .matrix-empty {
     color: #b0b0b0 !important;
+  }
+
+  // Dark mode for hidden projects
+  .project-hidden {
+    &:hover {
+      border-color: $dark-border;
+      box-shadow: inset 0 0 0 0 white;
+    }
+
+    .hidden-title {
+      color: white;
+    }
+
+    .hidden-note {
+      color: #b0b0b0;
+    }
+
+    .thumbnail {
+      filter: invert(0.88);
+    }
   }
 }

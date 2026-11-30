@@ -131,10 +131,7 @@
 
         if (hiddenProjects.length > 0) {
           const hiddenProjectCard = document.createElement("div");
-          hiddenProjectCard.className = "project";
-          hiddenProjectCard.style.border = "1px solid #ccc";
-          hiddenProjectCard.style.padding = "15px";
-          hiddenProjectCard.style.marginBottom = "10px";
+          hiddenProjectCard.className = "project project-hidden";
 
           // Add thumbnail
           const thumb = document.createElement("img");
@@ -143,25 +140,23 @@
           thumb.src =
             "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
           hiddenProjectCard.appendChild(thumb);
-          thumb.style.maxHeight = "48px";
 
           // Load the image with fallbacks
           const hiddenThumbnailUrl = "https://drive.google.com/thumbnail?id=16i-YnIYo9gVbk8yug9Lyh1bKUHtZTEbC&sz=w1000";
           window.SiteUtils.loadImageWithFallback(thumb, hiddenThumbnailUrl);
 
           const hiddenInfo = document.createElement("div");
-          hiddenInfo.className = "project-info";
+          hiddenInfo.className = "hidden-info";
 
-          const hiddenTitle = document.createElement("p");
+          const hiddenTitle = document.createElement("div");
+          hiddenTitle.className = "hidden-title";
           hiddenTitle.textContent = `${hiddenProjects.length} unannounced / unreleased title(s).`;
-          hiddenTitle.style.fontWeight = 600;
           hiddenInfo.appendChild(hiddenTitle);
 
           // Add a note that these projects are not shown
           const hiddenNote = document.createElement("p");
+          hiddenNote.className = "hidden-note";
           hiddenNote.textContent = "These projects are not listed here (yet) but are part of my professional work experience.";
-          hiddenNote.style.margin = "0";
-          hiddenNote.style.color = "darkgray";
           hiddenInfo.appendChild(hiddenNote);
 
           hiddenProjectCard.appendChild(hiddenInfo);
