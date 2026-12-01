@@ -12,13 +12,55 @@
         .popup-section--empty {
             opacity: 0.45;
         }
+
+        /* Full width option for skill matrix */
+        .full-width-option {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+            padding: 8px 12px;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .full-width-option:hover {
+            background: #e0e0e0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .full-width-option.active {
+            background: #000;
+            color: white;
+            border-color: #000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Stretch skill matrix to page max-width on wide screens */
+        @media (min-width: 1400px) {
+            .skills-list-view {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+
+            .list-category-card {
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 
 <body>
     <div id="site-nav"></div>
 
-    <main class="portfolio-wrapper content-padding">
+    <!-- Full width toggle button -->
+    <button class="full-width-option" id="fullWidthToggle">Full Width</button>
+
+    <main class="portfolio-wrapper content-padding" id="portfolioWrapper">
         <header>
             <h1 class="page-title">Skill Matrix</h1>
             <!-- <p class="page-description">Explore projects by technology skills</p> -->
@@ -451,6 +493,27 @@
                 console.error("SiteUtils not loaded - layout.js may not be loaded properly");
                 return;
             }
+
+            // Add full width toggle functionality for skill matrix
+            function toggleFullWidth() {
+                const wrapper = document.getElementById("portfolioWrapper");
+                const toggleButton = document.getElementById("fullWidthToggle");
+
+                if (wrapper.classList.contains("full-width")) {
+                    // Switch to normal width
+                    wrapper.classList.remove("full-width");
+                    toggleButton.textContent = "Full Width";
+                    toggleButton.classList.remove("active");
+                } else {
+                    // Switch to full width
+                    wrapper.classList.add("full-width");
+                    toggleButton.textContent = "Normal Width";
+                    toggleButton.classList.add("active");
+                }
+            }
+
+            // Add event listener for full width toggle
+            document.getElementById("fullWidthToggle").addEventListener("click", toggleFullWidth);
 
             initSkillPicker();
         });

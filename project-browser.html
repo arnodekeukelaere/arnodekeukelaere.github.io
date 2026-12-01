@@ -83,6 +83,34 @@
       background: #eab308;
     }
 
+    /* Full width option */
+    .full-width-option {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000;
+      padding: 8px 12px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .full-width-option:hover {
+      background: #e0e0e0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .full-width-option.active {
+      background: #000;
+      color: white;
+      border-color: #000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
     @media (max-width: 1200px) {
       .projects {
         grid-template-columns: 1fr;
@@ -101,7 +129,10 @@
 <body>
   <div id="site-nav"></div>
 
-  <div class="portfolio-wrapper content-padding">
+  <!-- Full width toggle button -->
+  <button class="full-width-option" id="fullWidthToggle">Full Width</button>
+
+  <div class="portfolio-wrapper content-padding" id="portfolioWrapper">
     <div class="filters">
       <div class="filter-group">
         <div>Type:</div>
@@ -228,6 +259,24 @@
       noResults.classList.toggle("hidden", results.length > 0);
     }
 
+    // Full width toggle functionality
+    function toggleFullWidth() {
+      const wrapper = document.getElementById("portfolioWrapper");
+      const toggleButton = document.getElementById("fullWidthToggle");
+
+      if (wrapper.classList.contains("full-width")) {
+        // Switch to normal width
+        wrapper.classList.remove("full-width");
+        toggleButton.textContent = "Full Width";
+        toggleButton.classList.remove("active");
+      } else {
+        // Switch to full width
+        wrapper.classList.add("full-width");
+        toggleButton.textContent = "Normal Width";
+        toggleButton.classList.add("active");
+      }
+    }
+
     document.getElementById("reset-filters")?.addEventListener("click", () => {
       for (const key in activeFilters) {
         activeFilters[key].clear();
@@ -245,10 +294,13 @@
         projects = projects.filter(p => !p.hidden);
         renderFilters();
         renderProjects();
+
+        // Add event listener for full width toggle
+        document.getElementById("fullWidthToggle").addEventListener("click", toggleFullWidth);
       } catch (error) {
         console.error("Error fetching projects:", error);
         container.innerHTML =
-          `<p style="color: red;">Could not load project data.</p>`;
+        `<p style="color: red;">Could not load project data.</p>`;
       }
     }
 

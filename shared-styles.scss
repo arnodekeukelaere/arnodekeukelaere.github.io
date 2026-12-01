@@ -304,7 +304,7 @@ h1 {
   .thumbnail {
     max-width: 200px;
     max-height: 58px;
-    background: lightgray;
+    background-color: transparent;
     flex-shrink: 0;
     object-fit: contain;
   }
@@ -318,9 +318,8 @@ h1 {
     }
 
     .hidden-note {
-      // margin: 5px 0;
       font-size: 20px;
-      color: darkgray;
+      // color: darkgray;
     }
   }
 }

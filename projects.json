@@ -380,7 +380,7 @@
       },
       {
         "category": "Project management",
-        "items": "Tortoise SVN"
+        "items": ["Tortoise SVN"]
       }
     ],
     "links": [
@@ -477,7 +477,7 @@
       },
       {
         "category": "Hardware",
-        "items": "HTC Vive"
+        "items": ["HTC Vive"]
       },
       {
         "category": "Art & audio",
