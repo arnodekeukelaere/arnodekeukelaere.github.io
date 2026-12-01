@@ -124,7 +124,6 @@
     </div>
   </footer>
   `;
-
   // ---------- Shared Drive Image Helpers ----------
   function extractDriveId(url) {
     if (!url) return null;
@@ -335,6 +334,55 @@
 
     a.appendChild(info);
     return a;
+  }
+
+  // ---------- Shared Full-Width Layout Helpers ----------
+  function getFullWidthPreference(key) {
+    try {
+      return localStorage.getItem("fullWidth_" + key) === "true";
+    } catch {
+      return false;
+    }
+  }
+
+  function setFullWidthPreference(key, enabled) {
+    try {
+      localStorage.setItem("fullWidth_" + key, String(Boolean(enabled)));
+    } catch {
+      // Ignore storage errors in restricted/private contexts
+    }
+  }
+
+  function initFullWidthToggle(options = {}) {
+    const { wrapperId, buttonId, storageKey, onChange } = options;
+    const wrapper = document.getElementById(wrapperId);
+    const button = document.getElementById(buttonId);
+    if (!wrapper || !button) return;
+
+    function applyState(isFullWidth) {
+      const active = Boolean(isFullWidth);
+      wrapper.classList.toggle("full-width", active);
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+      button.textContent = active ? "Normal Width" : "Full Width";
+
+      if (storageKey) {
+        setFullWidthPreference(storageKey, active);
+      }
+      if (typeof onChange === "function") {
+        onChange(active);
+      }
+    }
+
+    const initialState = storageKey
+      ? getFullWidthPreference(storageKey)
+      : wrapper.classList.contains("full-width");
+
+    applyState(initialState);
+
+    button.addEventListener("click", function () {
+      applyState(!wrapper.classList.contains("full-width"));
+    });
   }
 
   // ---------- Shared Dark Mode Helpers ----------
@@ -670,6 +718,9 @@
     loadImageWithFallback,
     createProjectCard,
     fetchJson,
+    getFullWidthPreference,
+    setFullWidthPreference,
+    initFullWidthToggle,
     renderTechInfo: function (techInfo) {
       if (!techInfo || !Array.isArray(techInfo)) return "";
 

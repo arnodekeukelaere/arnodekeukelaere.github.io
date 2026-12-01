@@ -62,6 +62,12 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
+  box-sizing: border-box;
+
+  &.full-width {
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 h1 {
@@ -124,8 +130,22 @@ h1 {
 }
 
 // ===================================
-// Shared Filter Bar & Flag Buttons
+// Shared Filter Bar, Flag Buttons & Full-Width Toggle
 // ===================================
+.filter-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  .filters {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -178,6 +198,51 @@ h1 {
         border-color: #333;
         box-shadow: inset 0 3px 0 0 white;
       }
+    }
+  }
+}
+
+.full-width-option {
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  color: black;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: $font-sans;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background: #e0e0e0;
+    border-color: black;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &.active {
+    background: black;
+    color: white;
+    border-color: black;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      background: #333;
+      border-color: #333;
+    }
+  }
+}
+
+@media (max-width: $mobile-bp) {
+  .filter-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+
+    .full-width-option {
+      align-self: flex-end;
     }
   }
 }
@@ -1039,13 +1104,80 @@ h1 {
 }
 
 // ===================================
-// Skill Matrix & Popup (Monochrome)
+// Project Browser Grid (2 Max Normal / 662px Min Full Width)
 // ===================================
+$project-min-width: 360px;
+$project-full-min-width: 662px;
+
+.projects {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax($project-min-width, 1fr));
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.portfolio-wrapper.full-width .projects {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax($project-full-min-width, 1fr)
+  );
+}
+
+@media (max-width: 780px) {
+  .projects,
+  .portfolio-wrapper.full-width .projects {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ===================================
+// Skill Matrix & Popup (4 Max Normal / Stretch Full Width)
+// ===================================
+$skill-min-width: 260px;
+
+.skill-matrix-wrapper {
+  width: 100%;
+  box-sizing: border-box;
+
+  &.full-width {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.skill-matrix-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
 .skills-list-view {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: repeat(4, minmax($skill-min-width, 1fr));
   gap: 18px;
   margin-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.skill-matrix-wrapper.full-width .skills-list-view,
+.portfolio-wrapper.full-width .skills-list-view {
+  grid-template-columns: repeat(auto-fit, minmax($skill-min-width, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .skills-list-view {
+    grid-template-columns: repeat(auto-fill, minmax($skill-min-width, 1fr));
+  }
+
+  .skill-matrix-wrapper.full-width .skills-list-view,
+  .portfolio-wrapper.full-width .skills-list-view {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .list-category-card {
@@ -1230,6 +1362,15 @@ h1 {
 }
 
 @media (max-width: $mobile-bp) {
+  .skill-matrix-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+
+    .full-width-option {
+      align-self: flex-end;
+    }
+  }
+
   .popup-content {
     padding: 16px;
   }
@@ -1330,6 +1471,30 @@ html[data-theme="dark"]:not(:has(#{$excluded-dark-pages})) {
       color: black;
       border-color: white;
       box-shadow: inset 0 3px 0 0 white;
+    }
+  }
+
+  .full-width-option {
+    background: $dark-surface;
+    color: $dark-text;
+    border-color: $dark-border;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    &:hover {
+      background: #333333;
+      border-color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    &.active {
+      background: white;
+      color: black;
+      border-color: white;
+
+      &:hover {
+        background: #e6e6e6;
+        border-color: #e6e6e6;
+      }
     }
   }
 
