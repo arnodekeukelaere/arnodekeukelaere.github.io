@@ -148,41 +148,48 @@ h1.title {
 .full-width-option {
   flex-shrink: 0;
   align-self: flex-start;
-  padding: 8px 12px;
-  background: #f0f0f0;
-  color: black;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #555;
+  border: 1px solid lightgray;
+  border-top: 1px solid lightgray;
+  border-radius: 0;
   font-family: "Roboto", Arial, sans-serif;
-  font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: box-shadow 0.125s ease, border-color 0.125s ease, background-color 0.15s ease, color 0.15s ease;
 }
 .full-width-option:hover {
-  background: #e0e0e0;
   border-color: black;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  color: black;
+  box-shadow: inset 0 3px 0 0 black;
 }
 .full-width-option.active {
   background: black;
   color: white;
   border-color: black;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 3px 0 0 black;
 }
 .full-width-option.active:hover {
   background: #333;
+  color: white;
   border-color: #333;
+  box-shadow: inset 0 3px 0 0 white;
+}
+.full-width-option svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
-@media (max-width: 768px) {
-  .filter-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .filter-toolbar .full-width-option {
-    align-self: flex-end;
+@media (max-width: 1199px) {
+  .full-width-option {
+    display: none;
   }
 }
 @media (max-width: 600px) {
@@ -985,7 +992,7 @@ h1.title {
 }
 
 .portfolio-wrapper.full-width .projects {
-  grid-template-columns: repeat(auto-fill, minmax(662px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
 }
 
 @media (max-width: 780px) {
@@ -1283,24 +1290,27 @@ html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cle
   box-shadow: inset 0 3px 0 0 white;
 }
 html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cleansing, body.page-neko-pakku-crash, body.page-labyrinth, body.page-ball-after-life, body.page-vampire-the-masquerade-bloodhunt, body.page-mafia-ii-definitive-edition, body.page-elaru, body.page-hels-hatred)) .full-width-option {
-  background: #272727;
-  color: #e8e6e3;
-  border-color: #464646;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  background: transparent;
+  border: 1px solid #5c5a55;
+  border-top: 1px solid #5c5a55;
+  color: #818181;
 }
 html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cleansing, body.page-neko-pakku-crash, body.page-labyrinth, body.page-ball-after-life, body.page-vampire-the-masquerade-bloodhunt, body.page-mafia-ii-definitive-edition, body.page-elaru, body.page-hels-hatred)) .full-width-option:hover {
-  background: #333333;
   border-color: white;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+  color: white;
+  box-shadow: inset 0 3px 0 0 white;
 }
 html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cleansing, body.page-neko-pakku-crash, body.page-labyrinth, body.page-ball-after-life, body.page-vampire-the-masquerade-bloodhunt, body.page-mafia-ii-definitive-edition, body.page-elaru, body.page-hels-hatred)) .full-width-option.active {
   background: white;
   color: black;
   border-color: white;
+  box-shadow: inset 0 3px 0 0 white;
 }
 html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cleansing, body.page-neko-pakku-crash, body.page-labyrinth, body.page-ball-after-life, body.page-vampire-the-masquerade-bloodhunt, body.page-mafia-ii-definitive-edition, body.page-elaru, body.page-hels-hatred)) .full-width-option.active:hover {
-  background: #e6e6e6;
-  border-color: #e6e6e6;
+  background: #333;
+  color: white;
+  border-color: #333;
+  box-shadow: inset 0 3px 0 0 white;
 }
 html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cleansing, body.page-neko-pakku-crash, body.page-labyrinth, body.page-ball-after-life, body.page-vampire-the-masquerade-bloodhunt, body.page-mafia-ii-definitive-edition, body.page-elaru, body.page-hels-hatred)) .project-meta,
 html[data-theme=dark]:not(:has(body.page-keep-munching, body.page-industrial-cleansing, body.page-neko-pakku-crash, body.page-labyrinth, body.page-ball-after-life, body.page-vampire-the-masquerade-bloodhunt, body.page-mafia-ii-definitive-edition, body.page-elaru, body.page-hels-hatred)) .project-section,

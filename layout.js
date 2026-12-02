@@ -124,6 +124,21 @@
     </div>
   </footer>
   `;
+
+  const EXPAND_CHEVRONS_SVG = `
+    <svg class="chevron chevron-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="7 6 1 12 7 18"></polyline>
+      <polyline points="17 6 23 12 17 18"></polyline>
+    </svg>
+  `;
+
+  const COLLAPSE_CHEVRONS_SVG = `
+    <svg class="chevron chevron-collapse" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="3 6 9 12 3 18"></polyline>
+      <polyline points="21 6 15 12 21 18"></polyline>
+    </svg>
+  `;
+
   // ---------- Shared Drive Image Helpers ----------
   function extractDriveId(url) {
     if (!url) return null;
@@ -361,10 +376,13 @@
 
     function applyState(isFullWidth) {
       const active = Boolean(isFullWidth);
+      const label = active ? "Normal Width" : "Full Width";
       wrapper.classList.toggle("full-width", active);
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
-      button.textContent = active ? "Normal Width" : "Full Width";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      button.innerHTML = active ? COLLAPSE_CHEVRONS_SVG : EXPAND_CHEVRONS_SVG;
 
       if (storageKey) {
         setFullWidthPreference(storageKey, active);
@@ -384,7 +402,6 @@
       applyState(!wrapper.classList.contains("full-width"));
     });
   }
-
   // ---------- Shared Dark Mode Helpers ----------
   function getSavedDarkMode() {
     const saved = localStorage.getItem("darkMode");

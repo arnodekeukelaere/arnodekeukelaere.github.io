@@ -205,45 +205,56 @@ h1 {
 .full-width-option {
   flex-shrink: 0;
   align-self: flex-start;
-  padding: 8px 12px;
-  background: #f0f0f0;
-  color: black;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #555;
+  border: 1px solid lightgray;
+  border-top: 1px solid lightgray;
+  border-radius: 0;
   font-family: $font-sans;
-  font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition:
+    box-shadow 0.125s ease,
+    border-color 0.125s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
-    background: #e0e0e0;
     border-color: black;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    color: black;
+    box-shadow: inset 0 3px 0 0 black;
   }
 
   &.active {
     background: black;
     color: white;
     border-color: black;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 3px 0 0 black;
 
     &:hover {
       background: #333;
+      color: white;
       border-color: #333;
+      box-shadow: inset 0 3px 0 0 white;
     }
+  }
+
+  svg {
+    display: block;
+    width: 16px;
+    height: 16px;
   }
 }
 
-@media (max-width: $mobile-bp) {
-  .filter-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-
-    .full-width-option {
-      align-self: flex-end;
-    }
+@media (max-width: 1199px) {
+  .full-width-option {
+    display: none;
   }
 }
 
@@ -1107,7 +1118,7 @@ h1 {
 // Project Browser Grid (2 Max Normal / 662px Min Full Width)
 // ===================================
 $project-min-width: 360px;
-$project-full-min-width: 662px;
+$project-full-min-width: 600px;
 
 .projects {
   display: grid;
@@ -1475,25 +1486,28 @@ html[data-theme="dark"]:not(:has(#{$excluded-dark-pages})) {
   }
 
   .full-width-option {
-    background: $dark-surface;
-    color: $dark-text;
-    border-color: $dark-border;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    background: transparent;
+    border: 1px solid #5c5a55;
+    border-top: 1px solid #5c5a55;
+    color: #818181;
 
     &:hover {
-      background: #333333;
       border-color: white;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+      color: white;
+      box-shadow: inset 0 3px 0 0 white;
     }
 
     &.active {
       background: white;
       color: black;
       border-color: white;
+      box-shadow: inset 0 3px 0 0 white;
 
       &:hover {
-        background: #e6e6e6;
-        border-color: #e6e6e6;
+        background: #333;
+        color: white;
+        border-color: #333;
+        box-shadow: inset 0 3px 0 0 white;
       }
     }
   }
