@@ -88,6 +88,7 @@ h1.title {
   align-items: flex-start;
   gap: 16px;
   margin-bottom: 20px;
+  min-height: 40px; /* Ensure consistent height for alignment */
 }
 .filter-toolbar .filters {
   flex: 1 1 auto;
@@ -147,7 +148,7 @@ h1.title {
 
 .full-width-option {
   flex-shrink: 0;
-  align-self: flex-start;
+  align-self: flex-end;
   padding: 6px 10px;
   display: inline-flex;
   align-items: center;
