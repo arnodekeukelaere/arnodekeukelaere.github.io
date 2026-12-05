@@ -317,15 +317,9 @@
                 ? `<a class="project-item-link" href="${url}" target="_blank" rel="noopener noreferrer">${titleText}</a>`
                 : `<span class="project-item-title">${titleText}</span>`;
 
-            const extraTags = Array.isArray(project.tags)
-                ? project.tags.filter(tag => !["Personal", "Professional", "School"].includes(tag))
-                : [];
-            const metaBadge = extraTags[0] || (Array.isArray(project.tags) ? project.tags[0] : "") || "";
-
             return `
                 <li class="project-item">
                     ${titleHtml}
-                    ${metaBadge ? `<span class="project-item-tag">${metaBadge}</span>` : ""}
                 </li>
             `;
         }
