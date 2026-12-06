@@ -181,6 +181,10 @@
           window.SiteUtils.fetchJson("projects.json"),
           window.SiteUtils.fetchJson("companies.json")
         ]);
+
+        // Filter out data-only projects for this page
+        projects = projects.filter(project => !project.dataOnly);
+
         renderProjects();
       } catch (error) {
         console.error("Error fetching data:", error);

@@ -225,6 +225,9 @@
       try {
         projects = await window.SiteUtils.fetchJson("projects.json");
 
+        // Filter out data-only projects for this page specifically
+        projects = projects.filter(project => !project.dataOnly);
+
         // Check if there are any hidden projects
         const hasHiddenProjects = projects.some(project =>
           project.tags && project.tags.includes("Personal") && project.hidden

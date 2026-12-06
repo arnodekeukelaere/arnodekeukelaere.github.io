@@ -246,6 +246,11 @@
       showHidden = true,
     } = options;
 
+    // Skip data-only projects in regular project displays
+    if (project.dataOnly) {
+      return null;
+    }
+
     const rawUrl = (project.url || "#").trim();
     const a = document.createElement("a");
     a.href = project.url || "#";

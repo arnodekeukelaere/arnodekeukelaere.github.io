@@ -78,10 +78,22 @@
             "Unity 6": "Unity",
             "s&box": "Source Engine",
             "Garry's Mod (Source Engine)": "Source Engine",
-            "3dsMax 2016": "3dsMax",
-            "3dsMax 2019": "3dsMax",
+            "3dsMax 2016": "Autodesk 3ds Max",
+            "3dsMax 2019": "Autodesk 3ds Max",
             "Proprietary": "Other",
-            "Stencyl": "Other"
+            "Stencyl": "Other",
+            "HTML 5": "HTML",
+            "Adobe Photoshop CS6": "Adobe Photoshop",
+            "Photoshop Elements 8.0": "Adobe Photoshop",
+            "Adobe Illustrator CS6": "Adobe Illustrator",
+            "Adobe InDesign CS6": "Adobe InDesign",
+            "Adobe Dreamweaver CS6": "Adobe Dreamweaver",
+            "Adobe Flash CS6": "Adobe Flash",
+            "Autodesk 3ds Max 2010": "Autodesk 3ds Max",
+            "Milkshape 3D (1.8.5)": "Milkshape 3D",
+            "Blender 2.6": "Blender",
+            "Blender 4.4": "Blender",
+            "Blender 5.0": "Blender",
         };
 
         const CATEGORY_META = [
@@ -130,17 +142,60 @@
             const s = normalizeSkillName(skill);
             if (s === "SourceTree") return false;
             if (s === "Other") return true;
-            return ["Unreal", "Unity", "Godot", "CryEngine", "Source Engine"].some(k => s.includes(k));
+            return [
+                "Unreal",
+                "Unity",
+                "Godot",
+                "CryEngine",
+                "Source Engine",
+                "Stencyl"
+            ].some(k => s.includes(k));
         }
 
         function isCode(skill) {
             const s = normalizeSkillName(skill);
-            return ["JavaScript", "Python", "C++", "C#", "Java", "Go", "Rust", "Swift", "Kotlin", "Razor", "Lua", "ActionScript", "XML", "PHP"].some(k => s.includes(k));
+            return [
+                "JavaScript",
+                "Python",
+                "C++",
+                "C#",
+                "Java",
+                "Go",
+                "Rust",
+                "Swift",
+                "Kotlin",
+                "Razor",
+                "Lua",
+                "ActionScript",
+                "XML",
+                "PHP",
+                "HTML",
+                "JSON",
+                "CSS"
+            ].some(k => s.includes(k));
         }
 
         function isSoftware(skill) {
             const s = normalizeSkillName(skill);
-            return ["Android Studio", "SourceTree", "Blender", "Photoshop", "Affinity", "Maya", "3ds Max", "SketchUp", "GIMP", "Audacity", "Adobe", "Tiled", "P4V", "Tortoise SVN", "Bfxr", "GitHub"].some(k => s.includes(k));
+            return [
+                "Android Studio",
+                "SourceTree",
+                "Blender",
+                "Photoshop",
+                "Affinity",
+                "Maya",
+                "3ds Max",
+                "SketchUp",
+                "GIMP",
+                "Audacity",
+                "Adobe",
+                "Tiled",
+                "P4V",
+                "Tortoise SVN",
+                "Bfxr",
+                "GitHub",
+                "Substance Painter"
+            ].some(k => s.includes(k));
         }
 
         function isPlatform(skill) {
@@ -205,6 +260,22 @@
         function getAllSkills(projects) {
             const allSkills = new Set();
             projects.forEach(project => {
+                // Include data-only projects when collecting skills for the matrix
+                if (project.dataOnly) {
+                    // For data-only projects, still collect their tech items for skill display
+                    getProjectTechItems(project).forEach(skill => {
+                        const normalized = normalizeSkillName(skill);
+                        if (normalized) allSkills.add(normalized);
+                    });
+
+                    getProjectPlatformItems(project).forEach(platform => {
+                        const normalized = normalizeSkillName(platform);
+                        if (normalized) allSkills.add(normalized);
+                    });
+                    return;
+                }
+
+                // Regular projects continue with normal processing
                 getProjectTechItems(project).forEach(skill => {
                     const normalized = normalizeSkillName(skill);
                     if (normalized) allSkills.add(normalized);
@@ -235,14 +306,24 @@
 
             return projects.filter(project => {
                 if (!includeHidden && project.hidden) return false;
+                // Data-only projects should be included in filtering for skill matrix display
+                // We only filter them out when displaying on regular pages, not in the matrix
+                // But we still respect the period and category filters for data-only projects
                 const tags = Array.isArray(project.tags) ? project.tags.map(t => String(t).toLowerCase()) : [];
                 const periodMatch = !periods.length || periods.some(p => tags.includes(p));
                 const categoryMatch = !categories.length || categories.some(c => tags.includes(c));
+
+                // If project is data-only, it should still pass the filters to show up in the matrix
+                if (project.dataOnly) {
+                    return periodMatch && categoryMatch;
+                }
+
                 return periodMatch && categoryMatch;
             });
         }
 
         function getProjectsUsingSkill(projects, skill) {
+            // Return all projects that use a skill, including data-only ones
             return projects.filter(project => {
                 const inTech = getProjectTechItems(project).some(item => normalizeSkillName(item) === skill);
                 if (inTech) return true;
@@ -295,6 +376,7 @@
         }
 
         function getProjectGroup(project) {
+            // Data-only projects are still categorized for display purposes
             const tags = Array.isArray(project.tags) ? project.tags.map(t => String(t).toLowerCase()) : [];
             if (tags.includes("professional")) return "Professional";
             if (tags.includes("personal")) return "Personal";

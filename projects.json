@@ -43,7 +43,12 @@
       },
       {
         "category": "Art & Audio",
-        "items": ["Affinity Photo 2", "Affinity Designer 2", "Audacity"]
+        "items": [
+          "Affinity Photo 2",
+          "Affinity Designer 2",
+          "Blender 5.0",
+          "Audacity"
+        ]
       },
       {
         "category": "Tools",
@@ -81,7 +86,12 @@
       },
       {
         "category": "Art & audio",
-        "items": ["Affinity Photo 2", "Affinity Designer 2", "Audacity"]
+        "items": [
+          "Affinity Photo 2",
+          "Blender 4.4",
+          "Affinity Designer 2",
+          "Audacity"
+        ]
       },
       {
         "category": "Tools",
@@ -734,5 +744,49 @@
       "https://lh3.googleusercontent.com/d/1AVfr8f7om9Kguf71238u2SbnSDPSevAd"
     ],
     "links": ["https://sketchfab.com/de.keukelaere.arno"]
+  },
+  {
+    "title": "Graphic design work",
+    "description": "Collection of graphic design work from before I pursued game development including Photoshop, Illustrator and InDesign projects",
+    "tags": ["Personal", "2000s", "2010s"],
+    "tech": [
+      {
+        "category": "Tools",
+        "items": [
+          "Adobe Photoshop CS6",
+          "Adobe Illustrator CS6",
+          "Adobe InDesign CS6",
+          "Adobe Flash CS6",
+          "Photoshop Elements 8.0",
+          "Adobe After Effects",
+          "Adobe Camera Raw",
+          "Adobe Bridge",
+          "Blender 2.6",
+          "Autodesk 3ds Max 2010",
+          "Milkshape 3D (1.8.5)",
+          "ArtRage Studio Pro",
+          "FL Studio",
+          "MS Office 2007: PowerPoint",
+          "MS Office 2007: Excel"
+        ]
+      }
+    ],
+    "dataOnly": true
+  },
+  {
+    "title": "This portfolio website",
+    "description": "Creating this portfolio. The current iteration is the 4th version of my portfolio website, which has been in development since 2009.",
+    "tags": ["Personal", "2000s", "2010s", "2020s"],
+    "tech": [
+      {
+        "category": "Code",
+        "items": ["HTML", "CSS", "Javascript"]
+      },
+      {
+        "category": "Tools",
+        "items": ["Adobe Dreamweaver", "Adobe Muse", "Claude Code"]
+      }
+    ],
+    "dataOnly": true
   }
 ]

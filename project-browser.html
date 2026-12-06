@@ -243,8 +243,8 @@
 
       try {
         projects = await window.SiteUtils.fetchJson("projects.json");
-        // Filter out hidden projects
-        projects = projects.filter(p => !p.hidden);
+        // Filter out hidden projects and data-only projects
+        projects = projects.filter(p => !p.hidden && !p.dataOnly);
         renderFilters();
         renderProjects();
       } catch (error) {

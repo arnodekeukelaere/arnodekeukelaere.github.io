@@ -90,7 +90,9 @@
     (async function () {
       const container = document.getElementById("projects");
       try {
-        const projects = await window.SiteUtils.fetchJson("projects.json");
+        let projects = await window.SiteUtils.fetchJson("projects.json");
+        // Filter out data-only projects for this page
+        projects = projects.filter(project => !project.dataOnly);
         projects
           .filter((p) => p.tags && p.tags.includes("School") && !p.hidden)
           .sort((a, b) => b.release - a.release)
