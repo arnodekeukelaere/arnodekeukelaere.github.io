@@ -615,7 +615,10 @@
         .forEach((submenu) => {
           const category = submenu.getAttribute("data-category");
           const matchingProjects = projects
-            .filter((p) => p.tags && p.tags.includes(category) && !p.hidden)
+            .filter(
+              (p) =>
+                p.tags && p.tags.includes(category) && !p.hidden && !p.dataOnly,
+            )
             .sort((a, b) => (b.release || 0) - (a.release || 0));
 
           submenu.innerHTML = "";
